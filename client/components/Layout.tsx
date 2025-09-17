@@ -393,29 +393,36 @@ export default function Layout({ children }: LayoutProps) {
 
       {/* Footer */}
       <footer className="bg-white/90 backdrop-blur-md border-t border-warm-200/50 mt-auto">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-center space-x-8">
-            {footerItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link key={item.path} to={item.path}>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="flex items-center space-x-2 text-foreground hover:text-primary hover:bg-warm-100 transition-all"
-                  >
-                    <Icon className="h-4 w-4" />
-                    <span className="text-sm">{item.name}</span>
-                  </Button>
-                </Link>
-              );
-            })}
+        <div className="container mx-auto px-4 py-8">
+          <div className="grid sm:grid-cols-3 gap-6">
+            <div>
+              <h4 className="text-sm font-semibold mb-2">Nosotros</h4>
+              <div className="flex flex-col gap-1">
+                <Link to="/nosotros" className="text-sm text-muted-foreground hover:text-primary">Sobre TIOSKAP</Link>
+                <Link to="/historia" className="text-sm text-muted-foreground hover:text-primary">Trayectoria</Link>
+                <Link to="/allan-rr" className="text-sm text-muted-foreground hover:text-primary">Allan RR</Link>
+              </div>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold mb-2">Comunidad</h4>
+              <div className="flex flex-col gap-1">
+                <Link to="/desahogos" className="text-sm text-muted-foreground hover:text-primary">Desahogos</Link>
+                <Link to="/chatbot" className="text-sm text-muted-foreground hover:text-primary">KAPI</Link>
+                <Link to="/recursos" className="text-sm text-muted-foreground hover:text-primary">Recursos</Link>
+              </div>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold mb-2">Acciones</h4>
+              <div className="flex flex-col gap-1">
+                <Link to="/tienda" className="text-sm text-muted-foreground hover:text-primary">Tienda</Link>
+                <Link to="/caminar" className="text-sm text-muted-foreground hover:text-primary">Salir a caminar</Link>
+                <Link to="/coffee" className="text-sm text-muted-foreground hover:text-primary">Buy My Coffee</Link>
+              </div>
+            </div>
           </div>
-          
-          <div className="text-center mt-4 pt-4 border-t border-warm-200/50">
-            <p className="text-sm text-muted-foreground">
-              © 2024 TIOSKAP - Espacio seguro para el bienestar mental
-            </p>
+
+          <div className="text-center mt-6 pt-6 border-t border-warm-200/50">
+            <p className="text-sm text-muted-foreground">© 2024 TIOSKAP - Espacio seguro para el bienestar mental</p>
           </div>
         </div>
       </footer>
