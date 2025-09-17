@@ -2,13 +2,42 @@ import { useEffect, useRef, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Play, Pause, RotateCcw, Music } from 'lucide-react';
+import { Play, Pause, RotateCcw, Music, Youtube } from 'lucide-react';
+
+const PRESETS = [
+  { label: 'Audiolibro 1', url: 'https://www.youtube.com/watch?v=-MKCNIeZ5RI' },
+  { label: 'Audiolibro 2', url: 'https://www.youtube.com/watch?v=zYWpQbxDhfU' },
+  { label: 'Música relajante 1', url: 'https://www.youtube.com/watch?v=263Vb6xiifo&list=RD263Vb6xiifo&start_radio=1' },
+  { label: 'Música relajante 2', url: 'https://www.youtube.com/watch?v=dmSbahgZZ2U&list=RDdmSbahgZZ2U&start_radio=1' },
+];
+
+function isYouTube(url: string) {
+  return /youtu\.be|youtube\.com/.test(url);
+}
+
+function getYouTubeEmbed(url: string) {
+  try {
+    const u = new URL(url);
+    let id = '';
+    if (u.hostname === 'youtu.be') id = u.pathname.slice(1);
+    if (!id && u.searchParams.get('v')) id = u.searchParams.get('v') || '';
+    const list = u.searchParams.get('list');
+    const base = `https://www.youtube.com/embed/${id}`;
+    const params = new URLSearchParams();
+    params.set('autoplay', '1');
+    params.set('controls', '1');
+    if (list) params.set('list', list);
+    return `${base}?${params.toString()}`;
+  } catch {
+    return '';
+  }
+}
 
 export default function WalkAndListen() {
   const [minutes, setMinutes] = useState<number>(20);
   const [remaining, setRemaining] = useState<number>(20 * 60);
   const [running, setRunning] = useState(false);
-  const [audioUrl, setAudioUrl] = useState<string>('');
+  const [audioUrl, setAudioUrl] = useState<string>(PRESETS[0].url);
   const timerRef = useRef<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -34,12 +63,14 @@ export default function WalkAndListen() {
 
   useEffect(() => {
     if (!audioRef.current) return;
-    if (running && audioUrl) audioRef.current.play().catch(() => {});
-    if (!running) audioRef.current.pause();
+    if (running && audioUrl && !isYouTube(audioUrl)) audioRef.current.play().catch(() => {});
+    if (!running && !isYouTube(audioUrl)) audioRef.current.pause();
   }, [running, audioUrl]);
 
   const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
   const ss = String(remaining % 60).padStart(2, '0');
+
+  const embed = isYouTube(audioUrl) ? getYouTubeEmbed(audioUrl) : '';
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-3xl">
@@ -54,9 +85,17 @@ export default function WalkAndListen() {
               <Input type="number" min={5} max={180} value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground">URL de audio (MP3/stream)</label>
-              <Input placeholder="https://...mp3" value={audioUrl} onChange={onAudioChange} />
+              <label className="text-sm text-muted-foreground">URL de audio (MP3 o YouTube)</label>
+              <Input placeholder="https://...mp3 o https://youtube.com/watch?v=..." value={audioUrl} onChange={onAudioChange} />
             </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {PRESETS.map((p) => (
+              <Button key={p.url} variant="outline" size="sm" onClick={() => setAudioUrl(p.url)}>
+                <Music className="h-3.5 w-3.5 mr-1" />{p.label}
+              </Button>
+            ))}
           </div>
 
           <div className="flex items-center justify-center gap-3 text-4xl font-mono">
@@ -72,11 +111,19 @@ export default function WalkAndListen() {
             <Button onClick={reset} variant="ghost"><RotateCcw className="h-4 w-4 mr-2"/>Reiniciar</Button>
           </div>
 
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Music className="h-4 w-4"/> Puedes pegar enlaces de audiolibros o música motivacional. Más adelante integraremos playlists.
-          </div>
-
-          <audio ref={audioRef} src={audioUrl} preload="none" controls className="w-full" />
+          {embed ? (
+            <div className="aspect-video w-full rounded-md overflow-hidden">
+              <iframe
+                className="w-full h-full"
+                src={embed + (running ? '' : '')}
+                title="YouTube player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+          ) : (
+            <audio ref={audioRef} src={audioUrl} preload="none" controls className="w-full" />
+          )}
         </CardContent>
       </Card>
     </div>
