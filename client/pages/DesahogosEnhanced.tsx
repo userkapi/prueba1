@@ -425,11 +425,11 @@ export default function DesahogosEnhanced() {
                 value={newStory}
                 onChange={(e) => setNewStory(e.target.value)}
                 className="min-h-32 resize-none border-warm-200 focus:border-primary"
-                maxLength={500}
+                maxLength={1000}
               />
               <div className="flex justify-between items-center">
                 <span className="text-xs text-muted-foreground">
-                  {newStory.length}/500 caracteres
+                  {newStory.length}/1000 caracteres
                 </span>
                 <div className="flex gap-2">
                   <Button 

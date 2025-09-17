@@ -153,9 +153,6 @@ export default function IndexEnhanced() {
                 <span className="animate-typewriter inline-block">
                   {t('home.hero.title')} {typedText}
                 </span>
-                <span className="text-primary block mt-2 animate-slide-up">
-                  {typedText.length >= fullText.length && "✨"}
-                </span>
               </h1>
 
               <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed animate-slide-up">

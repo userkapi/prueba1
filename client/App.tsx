@@ -19,6 +19,8 @@ import DesahogosEnhanced from "./pages/DesahogosEnhanced";
 import ChatbotEnhanced from "./pages/ChatbotEnhanced";
 import Dashboard from "./pages/Dashboard";
 import EnhancedDashboard from "./pages/EnhancedDashboard";
+import AllanRR from "./pages/AllanRR";
+import WalkAndListen from "./pages/WalkAndListen";
 import SelfHelpResources from "./pages/SelfHelpResources";
 import SecuritySettings from "./pages/SecuritySettings";
 import AboutUs from "./pages/AboutUs";
@@ -60,6 +62,8 @@ const App = () => (
                       <Route path="/coffee" element={<Placeholder page="Buy My Coffee" />} />
                       <Route path="/siguenos" element={<Placeholder page="Síguenos" />} />
                       <Route path="/historia" element={<History />} />
+                      <Route path="/allan-rr" element={<AllanRR />} />
+                      <Route path="/caminar" element={<WalkAndListen />} />
                       <Route path="/ayuda" element={<Placeholder page="Ayuda" />} />
                       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                       <Route path="*" element={<NotFound />} />

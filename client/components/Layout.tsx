@@ -104,6 +104,40 @@ export default function Layout({ children }: LayoutProps) {
               {menuItems.map((item, index) => {
                 const Icon = item.icon;
                 const isActiveItem = isActive(item.path);
+                const isAbout = item.path === '/nosotros';
+                if (isAbout) {
+                  return (
+                    <DropdownMenu key={item.path}>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className={`relative flex items-center space-x-1.5 px-2.5 py-1.5 h-9 transition-all duration-300 group hover:scale-105 ${
+                            isActiveItem
+                              ? "bg-gradient-to-r from-primary to-primary/80 text-white shadow-lg shadow-primary/25 hover:shadow-primary/40"
+                              : "text-foreground hover:text-primary hover:bg-warm-100/80"
+                          }`}
+                          style={{ animationDelay: `${index * 50}ms` }}
+                        >
+                          <Icon className={`h-3.5 w-3.5 transition-transform duration-300 ${isActiveItem ? 'text-white' : 'group-hover:scale-110'}`} />
+                          <span className="text-xs font-medium hidden xl:inline transition-all duration-300">{item.name}</span>
+                          <ChevronDown className="h-3 w-3" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start" className="w-56">
+                        <DropdownMenuItem asChild>
+                          <Link to="/nosotros">{t('nav.about')}</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link to="/historia">{t('nav.trajectory')}</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link to="/allan-rr">Allan RR</Link>
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  );
+                }
                 return (
                   <Link key={item.path} to={item.path}>
                     <Button

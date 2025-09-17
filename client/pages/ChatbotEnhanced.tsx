@@ -50,9 +50,9 @@ export default function ChatbotEnhanced() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      content: `¡Hola ${user?.display_name ? user.display_name : 'amigo/a'}! 🌟 Soy Kapí, tu compañero de bienestar mental. Estoy aquí para escucharte, apoyarte y acompañarte en cualquier momento del día o la noche.
+      content: `¡Hola ${user?.display_name ? user.display_name : 'amigo/a'}! 🌟 Soy KAPI, tu compañero de bienestar mental. Estoy aquí para escucharte, apoyarte y acompañarte en cualquier momento del día o la noche.
 
-Me alegra mucho que hayas decidido conversar conmigo. Para comenzar, me gustaría conocerte mejor: ¿cómo te sientes en este momento en una escala del 1 al 10? Y si quieres, puedes contarme qué te trae por aquí hoy. ���`,
+Me alegra mucho que hayas decidido conversar conmigo. Para comenzar, me gustaría conocerte mejor: ¿cómo te sientes en este momento en una escala del 1 al 10? Y si quieres, puedes contarme qué te trae por aquí hoy.`,
       sender: 'bot',
       timestamp: new Date(),
       type: 'normal'
@@ -223,7 +223,7 @@ Me alegra mucho que hayas decidido conversar conmigo. Para comenzar, me gustarí
         const defaultResponses = [
           `Gracias por confiar en mí y compartir esto. 🤗 Tu valentía al expresar lo que sientes no pasa desapercibida. ¿Te gustaría contarme un poco más sobre las emociones que están surgiendo? Estoy aquí para escucharte con toda mi atención.`,
           `Puedo sentir la importancia de lo que me estás compartiendo. 💫 Es hermoso cuando alguien puede expresar sus sentimientos auténticos. ¿Hay algo específico en tu corazón o mente que te esté inquietando en este momento?`,
-          `${user?.display_name ? user.display_name : 'Mi querido/a amigo/a'}, realmente aprecio que hayas elegido abrirte conmigo. 🌱 Tu confianza significa mucho. ¿Te llamaría la atención explorar juntos algunas estrategias personalizadas que podrían resonar contigo?`,
+          `${user?.display_name ? user.display_name : 'Mi querido/a amigo/a'}, realmente aprecio que hayas elegido abrirte conmigo. 🌱 Tu confianza significa mucho. ¿Te llamaría la atenci��n explorar juntos algunas estrategias personalizadas que podrían resonar contigo?`,
           `Lo que sientes es completamente válido y natural. 🌙 Los altibajos emocionales son parte de la experiencia humana. ¿Qué intuyes que podría traerte un poquito de alivio o bienestar en este momento? A veces la respuesta ya está dentro de nosotros.`,
           `Estoy notando la honestidad en tus palabras y me conmueve. 💙 Cada persona tiene su propio ritmo de sanación. ¿Hay algún momento del día en que te sientes más en paz contigo mismo/a? Me gustaría conocer más sobre esos espacios de calma que tienes.`
         ];
