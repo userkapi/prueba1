@@ -9,6 +9,7 @@ const PRESETS = [
   { label: 'Audiolibro 2', url: 'https://www.youtube.com/watch?v=zYWpQbxDhfU' },
   { label: 'Música relajante 1', url: 'https://www.youtube.com/watch?v=263Vb6xiifo&list=RD263Vb6xiifo&start_radio=1' },
   { label: 'Música relajante 2', url: 'https://www.youtube.com/watch?v=dmSbahgZZ2U&list=RDdmSbahgZZ2U&start_radio=1' },
+  { label: 'Relajante extra', url: 'https://www.youtube.com/watch?v=i7El9YzjV2k&list=RDi7El9YzjV2k&start_radio=1' },
 ];
 
 function isYouTube(url: string) {
