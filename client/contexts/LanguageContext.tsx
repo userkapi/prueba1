@@ -16,7 +16,7 @@ const translations = {
     'nav.stories': 'DESAHOGOS',
     'nav.store': 'TIENDA',
     'nav.settings': 'AJUSTES',
-    'nav.chatbot': 'KAPÍ',
+    'nav.chatbot': 'KAPI',
     'nav.account': 'CUENTA',
     'nav.coffee': 'BUY MY COFFEE',
     'nav.follow': 'SIGUENOS',
@@ -48,7 +48,7 @@ const translations = {
     'features.reactions.title': 'Solo Reacciones',
     'features.reactions.desc': 'Un sistema de apoyo basado en reacciones positivas, sin comentarios invasivos',
     'features.ai.title': 'Asistente IA',
-    'features.ai.desc': 'Kapí, tu asistente de bienestar mental disponible 24/7',
+    'features.ai.desc': 'KAPI, tu asistente de bienestar mental disponible 24/7',
     'features.mural.title': 'Mural de Historias',
     'features.mural.desc': 'Visualiza las experiencias compartidas como un hermoso mural de esperanza',
 
@@ -71,8 +71,8 @@ const translations = {
     'stories.guidelines': 'Pautas de la Comunidad',
 
     // Kapí
-    'chatbot.title': 'Kapí - Tu Asistente de Bienestar',
-    'chatbot.subtitle': 'Un espacio seguro para conversar con Kapí sobre tu bienestar mental, disponible 24/7',
+    'chatbot.title': 'KAPI - Tu Asistente de Bienestar',
+    'chatbot.subtitle': 'Un espacio seguro para conversar con KAPI sobre tu bienestar mental, disponible 24/7',
     'chatbot.placeholder': 'Escribe tu mensaje aquí...',
     'chatbot.suggestions': 'Sugerencias rápidas:',
 
@@ -111,7 +111,7 @@ const translations = {
     'nav.stories': 'STORIES',
     'nav.store': 'STORE',
     'nav.settings': 'SETTINGS',
-    'nav.chatbot': 'KAPÍ',
+    'nav.chatbot': 'KAPI',
     'nav.account': 'ACCOUNT',
     'nav.coffee': 'BUY MY COFFEE',
     'nav.follow': 'FOLLOW US',
@@ -143,7 +143,7 @@ const translations = {
     'features.reactions.title': 'Reactions Only',
     'features.reactions.desc': 'A support system based on positive reactions, without invasive comments',
     'features.ai.title': 'AI Assistant',
-    'features.ai.desc': 'Kapí, your mental wellness assistant available 24/7',
+    'features.ai.desc': 'KAPI, your mental wellness assistant available 24/7',
     'features.mural.title': 'Stories Mural',
     'features.mural.desc': 'Visualize shared experiences as a beautiful mural of hope',
 
@@ -166,8 +166,8 @@ const translations = {
     'stories.guidelines': 'Community Guidelines',
 
     // Kapí
-    'chatbot.title': 'Kapí - Your Wellness Assistant',
-    'chatbot.subtitle': 'A safe space to talk with Kapí about your mental wellness, available 24/7',
+    'chatbot.title': 'KAPI - Your Wellness Assistant',
+    'chatbot.subtitle': 'A safe space to talk with KAPI about your mental wellness, available 24/7',
     'chatbot.placeholder': 'Type your message here...',
     'chatbot.suggestions': 'Quick suggestions:',
 
