@@ -23,6 +23,7 @@ import AllanRR from "./pages/AllanRR";
 import WalkAndListen from "./pages/WalkAndListen";
 import SelfHelpResources from "./pages/SelfHelpResources";
 import SecuritySettings from "./pages/SecuritySettings";
+import Store from "./pages/Store";
 import AboutUs from "./pages/AboutUs";
 import History from "./pages/History";
 import Auth from "./pages/Auth";
@@ -49,7 +50,7 @@ const App = () => (
                       <Route path="/" element={<IndexEnhanced />} />
                       <Route path="/nosotros" element={<AboutUs />} />
                       <Route path="/desahogos" element={<DesahogosEnhanced />} />
-                      <Route path="/tienda" element={<Placeholder page="Tienda" />} />
+                      <Route path="/tienda" element={<Store />} />
                       <Route path="/ajustes" element={<SecuritySettings />} />
                       <Route path="/chatbot" element={<ChatbotEnhanced />} />
                       <Route path="/cuenta" element={<EnhancedDashboard />} />
