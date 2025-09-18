@@ -141,7 +141,7 @@ export default function IndexEnhanced() {
       ) : (
         /* Hero Section for Non-Authenticated Users */
         <section className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-therapeutic-100/30 to-comfort-100/20 animate-shimmer" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-therapeutic-100/30 to-comfort-100/20 dark:from-primary/10 dark:via-neutral-800/30 dark:to-neutral-700/20 animate-shimmer" />
           <div className="relative container mx-auto px-4 py-20">
             <div className="text-center max-w-4xl mx-auto animate-fade-in">
               <Badge className="mb-6 bg-primary/10 text-primary border-primary/20 hover-lift">
