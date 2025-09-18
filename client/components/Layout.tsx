@@ -92,7 +92,7 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-warm-50/30 to-therapeutic-50/20">
       {/* Compact Dynamic Header */}
-      <header className="bg-white/90 backdrop-blur-xl border-b border-warm-200/60 sticky top-0 z-50 shadow-sm">
+      <header className="bg-white/90 dark:bg-sidebar-background/90 backdrop-blur-xl border-b border-warm-200/60 dark:border-border sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-3 lg:px-4">
           <div className="flex items-center justify-between h-14">
             {/* Compact Logo */}
@@ -309,7 +309,7 @@ export default function Layout({ children }: LayoutProps) {
       </header>
 
       {/* Compact Mobile Navigation */}
-      <nav className="lg:hidden bg-white/95 backdrop-blur-xl border-b border-warm-200/60 px-3 py-2 shadow-sm">
+      <nav className="lg:hidden bg-white/95 dark:bg-sidebar-background/95 backdrop-blur-xl border-b border-warm-200/60 dark:border-border px-3 py-2 shadow-sm">
         <div className="grid grid-cols-4 gap-1.5">
           {menuItems.map((item, index) => {
             const Icon = item.icon;
@@ -394,7 +394,7 @@ export default function Layout({ children }: LayoutProps) {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white/90 backdrop-blur-md border-t border-warm-200/50 mt-auto">
+      <footer className="bg-white/90 dark:bg-sidebar-background/90 backdrop-blur-md border-t border-warm-200/50 dark:border-border mt-auto">
         <div className="container mx-auto px-4 py-8">
           <div className="grid sm:grid-cols-3 gap-6">
             <div>
