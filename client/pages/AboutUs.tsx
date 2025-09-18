@@ -22,9 +22,9 @@ import {
 export default function AboutUs() {
   const teamMembers = [
     {
-      name: "Psicólogo Jose Matamoros",
+      name: "Allan RR",
       role: "Fundador & CEO",
-      description: "Psicólogo clínico con 15 años de experiencia en prevención del suicidio",
+      description: "Escritor y psicólogo. Fundador de TIOSKAP, dedicado al apoyo emocional sin juicios.",
       image: "#FF6B6B"
     },
     {
@@ -136,9 +136,7 @@ export default function AboutUs() {
                 </p>
                 
                 <p>
-                  Nuestro fundador, <strong className="text-foreground">Psicólogo Jose Matamoros</strong>, había perdido
-                  a un familiar cercano por suicidio y experimentó de primera mano las barreras que impedían acceder a
-                  ayuda: el estigma, la falta de confidencialidad, los costos elevados y la escasez de recursos inmediatos.
+                  Nuestro fundador, <strong className="text-foreground">Allan RR</strong>, escritor y psicólogo, vivió de cerca el dolor de perder a un amigo por depresión y constató las barreras para acceder a ayuda: estigma, falta de confidencialidad, costos elevados y escasez de recursos inmediatos.
                 </p>
                 
                 <p>
