@@ -70,6 +70,7 @@ export default function Layout({ children }: LayoutProps) {
     { name: t('nav.professionals'), path: "/profesionales", icon: GraduationCap },
     { name: t('nav.chatbot'), path: "/chatbot", icon: Bot },
     { name: t('nav.dashboard'), path: "/dashboard", icon: BarChart3 },
+    { name: t('nav.store'), path: "/tienda", icon: Store },
     { name: t('nav.coffee'), path: "/coffee", icon: Coffee },
   ] : [
     { name: t('nav.home'), path: "/", icon: Home },
@@ -78,6 +79,7 @@ export default function Layout({ children }: LayoutProps) {
     { name: t('nav.resources'), path: "/recursos", icon: BookOpen },
     { name: t('nav.chatbot'), path: "/chatbot", icon: Bot },
     { name: t('nav.register'), path: "/auth", icon: UserPlus },
+    { name: t('nav.store'), path: "/tienda", icon: Store },
     { name: t('nav.coffee'), path: "/coffee", icon: Coffee },
   ];
 
@@ -309,7 +311,7 @@ export default function Layout({ children }: LayoutProps) {
       {/* Compact Mobile Navigation */}
       <nav className="lg:hidden bg-white/95 backdrop-blur-xl border-b border-warm-200/60 px-3 py-2 shadow-sm">
         <div className="grid grid-cols-4 gap-1.5">
-          {menuItems.slice(0, isAuthenticated ? 8 : 7).map((item, index) => {
+          {menuItems.map((item, index) => {
             const Icon = item.icon;
             const isActiveItem = isActive(item.path);
             return (
