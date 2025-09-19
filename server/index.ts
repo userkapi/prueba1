@@ -4,6 +4,8 @@ import cors from "cors";
 import { handleDemo } from "./routes/demo";
 import usersRouter from "./routes/users";
 import storiesRouter from "./routes/stories";
+import sessionsRouter from "./routes/sessions";
+import preferencesRouter from "./routes/preferences";
 import { getDb } from "./db/mongo";
 
 export function createServer() {
