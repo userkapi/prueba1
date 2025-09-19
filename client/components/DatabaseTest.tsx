@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
-import { db, sql } from '../lib/database';
+import { db, sql, isDbConfigured } from '../lib/database';
 
 export function DatabaseTest() {
   const [connectionStatus, setConnectionStatus] = useState<'testing' | 'connected' | 'error'>('testing');
@@ -19,19 +19,27 @@ export function DatabaseTest() {
       setConnectionStatus('testing');
       setError('');
 
-      // Test database connection
-      const connectionTest = await db.testConnection();
-      
-      if (!connectionTest.success) {
-        throw new Error(connectionTest.error || 'Connection failed');
+      if (isDbConfigured) {
+        const connectionTest = await db.testConnection();
+        if (!connectionTest.success) throw new Error(connectionTest.error || 'Connection failed');
+        const usersData = await sql`SELECT id, username, display_name, avatar_color, created_at FROM users LIMIT 5`;
+        setUsers(usersData);
+        const storiesData = await db.getStories({ limit: 5 });
+        setStories(storiesData);
+        setConnectionStatus('connected');
+        return;
       }
 
-      // Fetch users
-      const usersData = await sql`SELECT id, username, display_name, avatar_color, created_at FROM users LIMIT 5`;
+      const healthRes = await fetch('/api/db/health');
+      const health = await healthRes.json();
+      if (!health.ok) throw new Error(health.error || 'Connection failed');
+
+      const usersRes = await fetch('/api/users?limit=5');
+      const usersData = await usersRes.json();
       setUsers(usersData);
 
-      // Fetch stories
-      const storiesData = await db.getStories({ limit: 5 });
+      const storiesRes = await fetch('/api/stories?limit=5');
+      const storiesData = await storiesRes.json();
       setStories(storiesData);
 
       setConnectionStatus('connected');
@@ -44,15 +52,30 @@ export function DatabaseTest() {
 
   const createTestUser = async () => {
     try {
-      const testUser = await db.createUser({
-        username: `TestUser${Date.now()}`,
-        display_name: `Usuario de Prueba ${Date.now()}`,
-        avatar_color: '#FF6B6B',
-        is_anonymous: true
-      });
-
-      console.log('Test user created:', testUser);
-      await testConnection(); // Refresh data
+      if (isDbConfigured) {
+        const testUser = await db.createUser({
+          username: `TestUser${Date.now()}`,
+          display_name: `Usuario de Prueba ${Date.now()}`,
+          avatar_color: '#FF6B6B',
+          is_anonymous: true
+        });
+        console.log('Test user created:', testUser);
+      } else {
+        const res = await fetch('/api/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: `TestUser${Date.now()}`,
+            display_name: `Usuario de Prueba ${Date.now()}`,
+            avatar_color: '#FF6B6B',
+            is_anonymous: true,
+            language: 'es',
+            theme: 'auto'
+          })
+        });
+        if (!res.ok) throw new Error('Failed to create user');
+      }
+      await testConnection();
     } catch (err: any) {
       console.error('Error creating test user:', err);
       setError(`Error creating user: ${err.message}`);
@@ -71,7 +94,7 @@ export function DatabaseTest() {
           </Badge>
         </CardTitle>
         <CardDescription>
-          Prueba de conexión y datos de Neon PostgreSQL
+          Prueba de conexión y datos de la base de datos
         </CardDescription>
       </CardHeader>
       
@@ -133,8 +156,7 @@ export function DatabaseTest() {
 
         {connectionStatus === 'connected' && (
           <div className="p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
-            <strong>✅ Éxito:</strong> La aplicación está conectada correctamente a Neon PostgreSQL.
-            Los datos se están guardando y recuperando de la base de datos.
+            <strong>✅ Éxito:</strong> Conexión correcta a la base de datos y lectura de datos.
           </div>
         )}
       </CardContent>
