@@ -546,7 +546,7 @@ function ThemeCustomizerPanel({
     setCurrentTheme(prev => ({
       ...prev,
       [section]: {
-        ...prev[section],
+        ...(prev as any)[section],
         ...updates
       }
     }));

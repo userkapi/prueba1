@@ -53,7 +53,8 @@ import {
   BookOpen,
   Video,
   Coffee,
-  Gamepad2
+  Gamepad2,
+  CheckCircle
 } from "lucide-react";
 
 export type GroupCategory = 'mental_health' | 'anxiety' | 'depression' | 'addiction' | 'grief' | 'relationships' | 'youth' | 'general';
