@@ -1,4 +1,4 @@
-import { MongoClient, Db, Collection, ObjectId } from "mongodb";
+import { MongoClient, Db, Collection, ObjectId, ServerApiVersion } from "mongodb";
 
 const uri = process.env.MONGODB_URI;
 if (!uri) {
