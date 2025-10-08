@@ -12,13 +12,13 @@ const translations = {
   es: {
     // Navigation
     'nav.home': 'INICIO',
-    'nav.about': 'NOSOTROS', 
+    'nav.about': 'NOSOTROS',
     'nav.stories': 'DESAHOGOS',
     'nav.store': 'TIENDA',
     'nav.settings': 'AJUSTES',
     'nav.chatbot': 'KAPI',
     'nav.account': 'CUENTA',
-    'nav.coffee': 'BUY MY COFFEE',
+    'nav.coffee': 'INVÍTANOS UN CAFÉ',
     'nav.follow': 'SIGUENOS',
     'nav.history': 'HISTORIA',
     'nav.help': 'AYUDA',
