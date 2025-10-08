@@ -23,14 +23,24 @@ async function safeFetch(path: string, opts: RequestInit = {}) {
 export const db = {
   // User operations
   async createUser(userData: {
-    username: string;
-    display_name: string;
-    avatar_color: string;
+    username?: string;
+    display_name?: string;
+    displayName?: string;
+    avatar_color?: string;
+    avatarColor?: string;
     email?: string | null;
     is_anonymous?: boolean;
+    isAnonymous?: boolean;
   }) {
+    // Normalize input keys and provide sensible defaults
+    const username = (userData.username || (userData as any).username || '').trim();
+    const display_name = (userData.display_name || (userData as any).displayName || '').trim();
+    const avatar_color = (userData.avatar_color || (userData as any).avatarColor || '').trim() || '#CCCCCC';
+    const email = userData.email ?? (userData as any).email ?? null;
+    const is_anonymous = userData.is_anonymous ?? (userData as any).isAnonymous ?? false;
+
     // Validate required fields
-    if (!userData.username || !userData.display_name || !userData.avatar_color) {
+    if (!username || !display_name || !avatar_color) {
       throw new Error('Missing required fields: username, display_name, and avatar_color are required');
     }
 
