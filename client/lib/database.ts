@@ -50,11 +50,11 @@ export const db = {
         const [user] = await sql`
           INSERT INTO users (username, display_name, avatar_color, email, is_anonymous)
           VALUES (
-            ${userData.username},
-            ${userData.display_name},
-            ${userData.avatar_color},
-            ${userData.email || null},
-            ${userData.is_anonymous || false}
+            ${username},
+            ${display_name},
+            ${avatar_color},
+            ${email},
+            ${is_anonymous}
           )
           RETURNING *
         `;
