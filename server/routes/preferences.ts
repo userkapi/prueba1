@@ -13,6 +13,8 @@ const prefsSchema = z.object({
   crisis_alerts_enabled: z.boolean().optional(),
   kapi_voice: z.string().optional(),
   kapi_music_playlist: z.array(z.string()).optional(),
+  walk_minutes: z.number().int().min(5).max(180).optional(),
+  walk_audio_url: z.string().url().optional(),
 });
 
 // Get preferences by user
