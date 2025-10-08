@@ -13,7 +13,20 @@ let db: Db | null = null;
 const DB_NAME = process.env.MONGODB_DB || "tioskap";
 
 export async function getMongoClient(): Promise<MongoClient> {
-  if (client) return client;
+  // If we have a client, verify it's still usable by pinging the server.
+  if (client) {
+    try {
+      await client.db().admin().ping();
+      return client;
+    } catch (err) {
+      // If ping fails, close and recreate
+      try {
+        await client.close();
+      } catch (_) {}
+      client = null;
+    }
+  }
+
   if (!uri) throw new Error("MONGODB_URI is not configured");
   client = new MongoClient(uri, { serverApi: { version: ServerApiVersion.v1, strict: true, deprecationErrors: true } });
   await client.connect();
