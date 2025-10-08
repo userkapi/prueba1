@@ -44,9 +44,15 @@ router.post("/", async (req, res) => {
   }
 });
 
-// List users
+// List users (supports ?email=...)
 router.get("/", async (req, res) => {
   const users = await getCollection("users");
+  const email = typeof req.query.email === 'string' ? req.query.email : undefined;
+  if (email) {
+    const user = await users.findOne({ email: email, deleted_at: { $exists: false } });
+    return res.json(user ? { ...user, id: user._id } : null);
+  }
+
   const limit = Math.min(parseInt(String(req.query.limit ?? "50"), 10) || 50, 200);
   const items = await users
     .find({ deleted_at: { $exists: false } })
