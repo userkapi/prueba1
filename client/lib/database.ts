@@ -68,11 +68,11 @@ export const db = {
     // Fallback to server API (MongoDB)
     try {
       const body = {
-        username: userData.username,
-        display_name: userData.display_name,
-        avatar_color: userData.avatar_color,
-        email: userData.email || null,
-        is_anonymous: userData.is_anonymous || false
+        username,
+        display_name,
+        avatar_color,
+        email,
+        is_anonymous
       };
       const result = await safeFetch('/api/users', {
         method: 'POST',
