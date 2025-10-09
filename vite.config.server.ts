@@ -33,6 +33,7 @@ export default defineConfig({
         "express",
         "cors",
         "mongodb",
+        "web-push",
       ],
       output: {
         format: "es",
