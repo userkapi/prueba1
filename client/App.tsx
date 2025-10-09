@@ -71,6 +71,7 @@ const App = () => (
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                     <OnboardingTour />
+                    <PWAInstallPrompt />
                   </Layout>
                 </BrowserRouter>
               </TooltipProvider>
