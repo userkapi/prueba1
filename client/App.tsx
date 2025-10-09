@@ -31,6 +31,7 @@ import Auth from "./pages/Auth";
 import AdminPanel from "./pages/AdminPanel";
 import ProfessionalConsultation from "./pages/ProfessionalConsultation";
 import OnboardingTour from "./components/OnboardingTour";
+import PWAInstallPrompt from "./components/PWAInstallPrompt";
 
 const queryClient = new QueryClient();
 
