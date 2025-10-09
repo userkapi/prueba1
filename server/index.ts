@@ -6,6 +6,7 @@ import usersRouter from "./routes/users";
 import storiesRouter from "./routes/stories";
 import sessionsRouter from "./routes/sessions";
 import preferencesRouter from "./routes/preferences";
+import newsletterRouter from "./routes/newsletter";
 import { getDb } from "./db/mongo";
 
 export function createServer() {
