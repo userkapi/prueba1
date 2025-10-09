@@ -8,6 +8,7 @@ import sessionsRouter from "./routes/sessions";
 import preferencesRouter from "./routes/preferences";
 import newsletterRouter from "./routes/newsletter";
 import { getDb } from "./db/mongo";
+import pushRouter from "./routes/push";
 
 export function createServer() {
   const app = express();
