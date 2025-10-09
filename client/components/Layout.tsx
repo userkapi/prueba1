@@ -409,7 +409,7 @@ export default function Layout({ children }: LayoutProps) {
       {/* Footer */}
       <footer className="bg-white/90 dark:bg-sidebar-background/90 backdrop-blur-md border-t border-warm-200/50 dark:border-border mt-auto">
         <div className="container mx-auto px-4 py-8">
-          <div className="grid sm:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-4 gap-6 items-start">
             <div>
               <h4 className="text-sm font-semibold mb-2">Nosotros</h4>
               <div className="flex flex-col gap-1">
@@ -434,10 +434,16 @@ export default function Layout({ children }: LayoutProps) {
                 <Link to="/coffee" className="text-sm text-muted-foreground hover:text-primary">Invítanos un café</Link>
               </div>
             </div>
+            <NewsletterBlock />
           </div>
 
-          <div className="text-center mt-6 pt-6 border-t border-warm-200/50">
+          <div className="flex items-center justify-between flex-col sm:flex-row gap-3 mt-6 pt-6 border-t border-warm-200/50">
             <p className="text-sm text-muted-foreground">© 2024 TIOSKAP - Espacio seguro para el bienestar mental</p>
+            <div className="flex items-center gap-3 text-muted-foreground">
+              <a href="/siguenos" className="hover:text-primary">Twitter</a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-primary">Instagram</a>
+              <a href="https://youtube.com" target="_blank" rel="noreferrer" className="hover:text-primary">YouTube</a>
+            </div>
           </div>
         </div>
       </footer>
