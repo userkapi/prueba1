@@ -48,6 +48,7 @@ import {
   Bell,
   ChevronDown
 } from "lucide-react";
+import React, { useState } from "react";
 
 interface LayoutProps {
   children: React.ReactNode;
