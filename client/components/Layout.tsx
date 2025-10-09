@@ -1,5 +1,6 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useAuth } from "@/contexts/AuthContextDatabase";
@@ -54,6 +55,7 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   const location = useLocation();
+  const navigate = useNavigate();
   const { t } = useLanguage();
   const { theme, toggleTheme, isDark } = useTheme();
   const { user, isAuthenticated, logout, isLoading } = useAuth();
@@ -166,7 +168,18 @@ export default function Layout({ children }: LayoutProps) {
             {/* Compact User Controls */}
             <div className="flex items-center gap-1.5 lg:gap-2">
               {/* Compact Theme & Language */}
-              <div className="hidden md:flex items-center gap-1">
+              <div className="hidden md:flex items-center gap-2">
+                <div className="hidden lg:block">
+                  <Input
+                    placeholder="Buscar..."
+                    aria-label="Buscar"
+                    className="h-8 w-56 bg-warm-50/60 border-warm-200 focus-visible:ring-primary"
+                    onKeyDown={(e) => {
+                      const value = (e.target as HTMLInputElement).value.trim();
+                      if (e.key === 'Enter' && value) navigate(`/recursos?query=${encodeURIComponent(value)}`);
+                    }}
+                  />
+                </div>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -418,7 +431,7 @@ export default function Layout({ children }: LayoutProps) {
               <div className="flex flex-col gap-1">
                 <Link to="/tienda" className="text-sm text-muted-foreground hover:text-primary">Tienda</Link>
                 <Link to="/caminar" className="text-sm text-muted-foreground hover:text-primary">Salir a caminar</Link>
-                <Link to="/coffee" className="text-sm text-muted-foreground hover:text-primary">Buy My Coffee</Link>
+                <Link to="/coffee" className="text-sm text-muted-foreground hover:text-primary">Invítanos un café</Link>
               </div>
             </div>
           </div>
