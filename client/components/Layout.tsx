@@ -54,6 +54,56 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
+function NewsletterBlock() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  const subscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    setMessage("");
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "Error al suscribirse");
+      setStatus("success");
+      setMessage("¡Gracias por suscribirte!");
+      setEmail("");
+    } catch (err: any) {
+      setStatus("error");
+      setMessage(err.message || "Error al suscribirse");
+    }
+  };
+
+  return (
+    <div>
+      <h4 className="text-sm font-semibold mb-2">Boletín</h4>
+      <p className="text-sm text-muted-foreground mb-2">Recibe recursos y novedades</p>
+      <form onSubmit={subscribe} className="flex gap-2">
+        <Input
+          type="email"
+          placeholder="tu@email.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="h-9"
+          required
+        />
+        <Button type="submit" size="sm" disabled={status === "loading"}>
+          {status === "loading" ? "Enviando..." : "Suscribirme"}
+        </Button>
+      </form>
+      {status !== "idle" && message && (
+        <p className={`text-xs mt-2 ${status === "success" ? "text-green-600" : status === "error" ? "text-red-600" : "text-muted-foreground"}`}>{message}</p>
+      )}
+    </div>
+  );
+}
+
 export default function Layout({ children }: LayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
