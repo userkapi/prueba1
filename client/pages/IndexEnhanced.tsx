@@ -173,13 +173,7 @@ export default function IndexEnhanced() {
                     {t('button.view_stories')}
                   </Button>
                 </Link>
-                <Link to="/chatbot">
-                  <Button variant="ghost" size="lg" className="text-muted-foreground hover:text-primary hover-lift">
-                    <Bot className="h-5 w-5 mr-2" />
-                    {t('button.try_ai')}
-                    <Zap className="h-4 w-4 ml-2" />
-                  </Button>
-                </Link>
+                {/* Tercer CTA removido para enfoque visual */}
               </div>
             </div>
           </div>
