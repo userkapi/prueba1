@@ -252,25 +252,40 @@ export default function Layout({ children }: LayoutProps) {
 
               {/* Compact Notifications */}
               {isAuthenticated && (
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="relative h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-warm-100/80 transition-all duration-300 hover:scale-110"
-                    >
-                      <Bell className="h-3.5 w-3.5" />
-                      {unreadCount > 0 && (
-                        <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full p-0 text-xs bg-gradient-to-r from-red-500 to-red-600 shadow-lg animate-bounce">
-                          {unreadCount > 9 ? '9+' : unreadCount}
-                        </Badge>
-                      )}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-80 p-0" align="end">
-                    <NotificationCenter />
-                  </PopoverContent>
-                </Popover>
+                <div className="flex items-center gap-1">
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="relative h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-warm-100/80 transition-all duration-300 hover:scale-110"
+                        aria-label="Notificaciones"
+                      >
+                        <Bell className="h-3.5 w-3.5" />
+                        {unreadCount > 0 && (
+                          <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full p-0 text-xs bg-gradient-to-r from-red-500 to-red-600 shadow-lg animate-bounce">
+                            {unreadCount > 9 ? '9+' : unreadCount}
+                          </Badge>
+                        )}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-80 p-0" align="end">
+                      <NotificationCenter />
+                    </PopoverContent>
+                  </Popover>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 px-2 text-muted-foreground hover:text-primary hover:bg-warm-100/80"
+                    onClick={async () => {
+                      const { subscribePush } = await import("@/utils/pushClient");
+                      const ok = await subscribePush();
+                      if (!ok) alert('Activa permisos o configura la clave VAPID para notificaciones push');
+                    }}
+                  >
+                    Activar push
+                  </Button>
+                </div>
               )}
 
               {/* Compact User Authentication */}
