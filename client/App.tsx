@@ -10,6 +10,7 @@ import { AuthProvider } from "./contexts/AuthContextDatabase";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { NotificationProvider } from "./contexts/NotificationContext";
 import { OfflineProvider, OfflineStatus } from "./contexts/OfflineContext";
+import "./pwa";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import IndexEnhanced from "./pages/IndexEnhanced";
