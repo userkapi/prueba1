@@ -42,6 +42,7 @@ export function createServer() {
   app.use("/api/stories", storiesRouter);
   app.use("/api/sessions", sessionsRouter);
   app.use("/api/preferences", preferencesRouter);
+  app.use("/api/newsletter", newsletterRouter);
 
   return app;
 }
