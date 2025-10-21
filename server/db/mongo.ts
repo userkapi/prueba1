@@ -11,6 +11,12 @@ let client: MongoClient | null = null;
 let db: Db | null = null;
 
 const DB_NAME = process.env.MONGODB_DB || "tioskap";
+const MAX_RETRIES = 3;
+const RETRY_DELAY_MS = 1000;
+
+async function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 export async function getMongoClient(): Promise<MongoClient> {
   // If we have a client, verify it's still usable by pinging the server.
@@ -19,6 +25,8 @@ export async function getMongoClient(): Promise<MongoClient> {
       await client.db().admin().ping();
       return client;
     } catch (err) {
+      // eslint-disable-next-line no-console
+      console.warn("MongoDB ping failed, reconnecting...", err instanceof Error ? err.message : String(err));
       // If ping fails, close and recreate
       try {
         await client.close();
@@ -28,9 +36,67 @@ export async function getMongoClient(): Promise<MongoClient> {
   }
 
   if (!uri) throw new Error("MONGODB_URI is not configured");
-  client = new MongoClient(uri, { serverApi: { version: ServerApiVersion.v1, strict: true, deprecationErrors: true } });
-  await client.connect();
-  return client;
+
+  let lastError: Error | null = null;
+
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      // eslint-disable-next-line no-console
+      console.log(`MongoDB connection attempt ${attempt}/${MAX_RETRIES}...`);
+
+      const clientOptions = {
+        serverApi: {
+          version: ServerApiVersion.v1,
+          strict: true,
+          deprecationErrors: true
+        },
+        // Add SSL/TLS configuration for better compatibility
+        ssl: true,
+        tlsAllowInvalidCertificates: false,
+        tlsInsecure: false,
+        // Connection pool settings for serverless environments
+        maxPoolSize: 10,
+        minPoolSize: 1,
+        // Timeout settings
+        serverSelectionTimeoutMS: 10000,
+        socketTimeoutMS: 45000,
+        // Retry and heartbeat settings
+        retryWrites: true,
+        retryReads: true,
+        heartbeatFrequencyMS: 10000,
+        // Add connection timeout
+        connectTimeoutMS: 10000
+      };
+
+      client = new MongoClient(uri, clientOptions);
+      await client.connect();
+
+      // Test the connection
+      await client.db().admin().ping();
+      // eslint-disable-next-line no-console
+      console.log("✓ MongoDB connection established successfully");
+
+      return client;
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error(String(err));
+      // eslint-disable-next-line no-console
+      console.error(`MongoDB connection attempt ${attempt} failed:`, lastError.message);
+
+      try {
+        if (client) await client.close();
+      } catch (_) {}
+      client = null;
+
+      if (attempt < MAX_RETRIES) {
+        const delayMs = RETRY_DELAY_MS * attempt;
+        // eslint-disable-next-line no-console
+        console.log(`Retrying in ${delayMs}ms...`);
+        await sleep(delayMs);
+      }
+    }
+  }
+
+  throw new Error(`Failed to connect to MongoDB after ${MAX_RETRIES} attempts: ${lastError?.message || 'Unknown error'}`);
 }
 
 export async function getDb(): Promise<Db> {
