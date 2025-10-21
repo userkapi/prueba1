@@ -93,7 +93,16 @@ export default function WalkAndListen() {
     return () => { if (saveTimer.current) window.clearTimeout(saveTimer.current); };
   }, [minutes, audioUrl, isAuthenticated, user?.id]);
 
-  const start = () => setRunning(true);
+  const start = () => {
+    setRunning(true);
+    // Auto-start audio for non-YouTube sources
+    if (audioRef.current && audioUrl && !isYouTube(audioUrl)) {
+      audioRef.current.play().catch((error) => {
+        console.warn('Audio autoplay blocked or failed:', error);
+      });
+    }
+  };
+
   const pause = () => setRunning(false);
   const reset = () => { setRunning(false); setRemaining(minutes * 60); };
 
@@ -108,8 +117,12 @@ export default function WalkAndListen() {
 
   useEffect(() => {
     if (!audioRef.current) return;
-    if (running && audioUrl && !isYouTube(audioUrl)) audioRef.current.play().catch(() => {});
-    if (!running && !isYouTube(audioUrl)) audioRef.current.pause();
+    if (running && audioUrl && !isYouTube(audioUrl)) {
+      audioRef.current.play().catch(() => {});
+    }
+    if (!running && !isYouTube(audioUrl)) {
+      audioRef.current.pause();
+    }
   }, [running, audioUrl]);
 
   const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
