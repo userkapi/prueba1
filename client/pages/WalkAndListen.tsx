@@ -193,7 +193,15 @@ const dash = circ * pct;
               />
             </div>
           ) : (
-            <audio ref={audioRef} src={audioUrl} preload="none" controls className="w-full" />
+            <audio
+              ref={audioRef}
+              src={audioUrl}
+              preload="metadata"
+              controls
+              className="w-full"
+              onPlay={() => console.log('Audio playing')}
+              onError={(e) => console.error('Audio error:', e)}
+            />
           )}
         </CardContent>
       </Card>
