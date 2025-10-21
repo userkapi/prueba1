@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
-import { db, sql, isDbConfigured } from '../lib/database';
 
 export function DatabaseTest() {
   const [connectionStatus, setConnectionStatus] = useState<'testing' | 'connected' | 'error'>('testing');
@@ -19,33 +18,25 @@ export function DatabaseTest() {
       setConnectionStatus('testing');
       setError('');
 
-      if (isDbConfigured) {
-        const connectionTest = await db.testConnection();
-        if (!connectionTest.success) throw new Error(connectionTest.error || 'Connection failed');
-        const usersData = await sql`SELECT id, username, display_name, avatar_color, created_at FROM users LIMIT 5`;
-        setUsers(usersData);
-        const storiesData = await db.getStories({ limit: 5 });
-        setStories(storiesData);
-        setConnectionStatus('connected');
-        return;
-      }
-
+      // Use server API exclusively - no client-side DB connections
       const healthRes = await fetch('/api/db/health');
       const health = await healthRes.json();
       if (!health.ok) throw new Error(health.error || 'Connection failed');
 
       const usersRes = await fetch('/api/users?limit=5');
+      if (!usersRes.ok) throw new Error('Failed to fetch users');
       const usersData = await usersRes.json();
-      setUsers(usersData);
+      setUsers(Array.isArray(usersData) ? usersData : []);
 
       const storiesRes = await fetch('/api/stories?limit=5');
+      if (!storiesRes.ok) throw new Error('Failed to fetch stories');
       const storiesData = await storiesRes.json();
-      setStories(storiesData);
+      setStories(Array.isArray(storiesData) ? storiesData : []);
 
       setConnectionStatus('connected');
     } catch (err: any) {
       console.error('Database test error:', err);
-      setError(err.message);
+      setError(err.message || 'Unknown error occurred');
       setConnectionStatus('error');
     }
   };
