@@ -108,7 +108,6 @@ export default function Layout({ children }: LayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const { t } = useLanguage();
-  const { theme, toggleTheme, isDark } = useTheme();
   const { user, isAuthenticated, logout, isLoading } = useAuth();
   const { unreadCount } = useNotifications();
 
