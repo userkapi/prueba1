@@ -2,7 +2,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useTheme } from "@/contexts/ThemeContext";
 import { useAuth } from "@/contexts/AuthContextDatabase";
 import { useNotifications } from "@/contexts/NotificationContext";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -29,15 +28,11 @@ import {
   Store,
   Settings,
   Bot,
-  User,
   Coffee,
   Twitter,
   TrendingUp,
   HelpCircle,
   Crown,
-  Moon,
-  Sun,
-  Monitor,
   BarChart3,
   BookOpen,
   Shield,
@@ -46,7 +41,8 @@ import {
   UserPlus,
   LogIn,
   Bell,
-  ChevronDown
+  ChevronDown,
+  LucideIcon
 } from "lucide-react";
 import React, { useState } from "react";
 
