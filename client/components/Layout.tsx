@@ -100,6 +100,79 @@ function NewsletterBlock() {
   );
 }
 
+interface MenuItem {
+  name: string;
+  path: string;
+  icon: LucideIcon;
+  subItems?: MenuItem[];
+}
+
+function NavButton({
+  item,
+  isActive,
+  index,
+  onNavigate
+}: {
+  item: MenuItem;
+  isActive: boolean;
+  index: number;
+  onNavigate?: (path: string) => void;
+}) {
+  const hasSubItems = item.subItems && item.subItems.length > 0;
+  const Icon = item.icon;
+
+  if (hasSubItems) {
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className={`relative flex items-center space-x-1.5 px-2.5 py-1.5 h-9 transition-all duration-300 group hover:scale-105 ${
+              isActive
+                ? "bg-gradient-to-r from-primary to-primary/80 text-white shadow-lg shadow-primary/25 hover:shadow-primary/40"
+                : "text-foreground hover:text-primary hover:bg-warm-100/80"
+            }`}
+            style={{ animationDelay: `${index * 50}ms` }}
+          >
+            <Icon className={`h-3.5 w-3.5 transition-transform duration-300 ${isActive ? 'text-white' : 'group-hover:scale-110'}`} />
+            <span className="text-xs font-medium transition-all duration-300">{item.name}</span>
+            <ChevronDown className="h-3 w-3" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="w-56">
+          {item.subItems?.map((subItem) => (
+            <DropdownMenuItem key={subItem.path} asChild>
+              <Link to={subItem.path}>{subItem.name}</Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+
+  return (
+    <Link to={item.path}>
+      <Button
+        variant="ghost"
+        size="sm"
+        className={`relative flex items-center space-x-1.5 px-2.5 py-1.5 h-9 transition-all duration-300 group hover:scale-105 ${
+          isActive
+            ? "bg-gradient-to-r from-primary to-primary/80 text-white shadow-lg shadow-primary/25 hover:shadow-primary/40"
+            : "text-foreground hover:text-primary hover:bg-warm-100/80"
+        }`}
+        style={{ animationDelay: `${index * 50}ms` }}
+      >
+        <Icon className={`h-3.5 w-3.5 transition-transform duration-300 ${isActive ? 'text-white' : 'group-hover:scale-110'}`} />
+        <span className="text-xs font-medium transition-all duration-300">{item.name}</span>
+        {isActive && (
+          <div className="absolute -bottom-0.5 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-white rounded-full animate-pulse" />
+        )}
+      </Button>
+    </Link>
+  );
+}
+
 export default function Layout({ children }: LayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -110,9 +183,18 @@ export default function Layout({ children }: LayoutProps) {
   const isActive = (path: string) => location.pathname === path;
 
   // Dynamic menu based on authentication status
-  const menuItems = isAuthenticated ? [
+  const menuItems: MenuItem[] = isAuthenticated ? [
     { name: t('nav.home'), path: "/", icon: Home },
-    { name: t('nav.about'), path: "/nosotros", icon: Users },
+    {
+      name: t('nav.about'),
+      path: "/nosotros",
+      icon: Users,
+      subItems: [
+        { name: t('nav.about'), path: "/nosotros", icon: Users },
+        { name: t('nav.trajectory'), path: "/historia", icon: TrendingUp },
+        { name: "Allan RR", path: "/allan-rr", icon: Users },
+      ]
+    },
     { name: t('nav.stories'), path: "/desahogos", icon: Heart },
     { name: t('nav.resources'), path: "/recursos", icon: BookOpen },
     { name: t('nav.professionals'), path: "/profesionales", icon: GraduationCap },
@@ -122,19 +204,22 @@ export default function Layout({ children }: LayoutProps) {
     { name: t('nav.coffee'), path: "/coffee", icon: Coffee },
   ] : [
     { name: t('nav.home'), path: "/", icon: Home },
-    { name: t('nav.about'), path: "/nosotros", icon: Users },
+    {
+      name: t('nav.about'),
+      path: "/nosotros",
+      icon: Users,
+      subItems: [
+        { name: t('nav.about'), path: "/nosotros", icon: Users },
+        { name: t('nav.trajectory'), path: "/historia", icon: TrendingUp },
+        { name: "Allan RR", path: "/allan-rr", icon: Users },
+      ]
+    },
     { name: t('nav.stories'), path: "/desahogos", icon: Heart },
     { name: t('nav.resources'), path: "/recursos", icon: BookOpen },
     { name: t('nav.chatbot'), path: "/chatbot", icon: Bot },
     { name: t('nav.register'), path: "/auth", icon: UserPlus },
     { name: t('nav.store'), path: "/tienda", icon: Store },
     { name: t('nav.coffee'), path: "/coffee", icon: Coffee },
-  ];
-
-  const footerItems = [
-    { name: t('nav.follow'), path: "/siguenos", icon: Twitter },
-    { name: t('nav.trajectory'), path: "/historia", icon: TrendingUp },
-    { name: t('nav.help'), path: "/ayuda", icon: HelpCircle },
   ];
 
   return (
