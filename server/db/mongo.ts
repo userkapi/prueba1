@@ -50,10 +50,6 @@ export async function getMongoClient(): Promise<MongoClient> {
           strict: true,
           deprecationErrors: true
         },
-        // Add SSL/TLS configuration for better compatibility
-        ssl: true,
-        tlsAllowInvalidCertificates: false,
-        tlsInsecure: false,
         // Connection pool settings for serverless environments
         maxPoolSize: 10,
         minPoolSize: 1,
