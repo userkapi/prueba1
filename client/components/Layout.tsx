@@ -493,7 +493,7 @@ export default function Layout({ children }: LayoutProps) {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white/90 dark:bg-sidebar-background/90 backdrop-blur-md border-t border-warm-200/50 dark:border-border mt-auto">
+      <footer className="bg-white/90 backdrop-blur-md border-t border-warm-200/50 mt-auto">
         <div className="container mx-auto px-4 py-8">
           <div className="grid sm:grid-cols-4 gap-6 items-start">
             <div>
