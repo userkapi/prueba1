@@ -58,9 +58,7 @@ const colorSchemes = {
 };
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [theme] = useState<Theme>('light');
   const [colorScheme, setColorScheme] = useState<ColorScheme>('warm');
-  const [isDark] = useState(false);
 
   // Load color scheme preferences from localStorage
   useEffect(() => {
@@ -93,14 +91,14 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   };
 
   return (
-    <ThemeContext.Provider 
-      value={{ 
-        theme, 
-        setTheme, 
-        colorScheme, 
-        setColorScheme, 
-        isDark, 
-        toggleTheme 
+    <ThemeContext.Provider
+      value={{
+        theme: 'light',
+        setTheme: () => {},
+        colorScheme,
+        setColorScheme,
+        isDark: false,
+        toggleTheme
       }}
     >
       {children}
