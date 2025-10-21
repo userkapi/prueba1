@@ -43,29 +43,19 @@ export function DatabaseTest() {
 
   const createTestUser = async () => {
     try {
-      if (isDbConfigured) {
-        const testUser = await db.createUser({
+      const res = await fetch('/api/users', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           username: `TestUser${Date.now()}`,
           display_name: `Usuario de Prueba ${Date.now()}`,
           avatar_color: '#FF6B6B',
-          is_anonymous: true
-        });
-        console.log('Test user created:', testUser);
-      } else {
-        const res = await fetch('/api/users', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            username: `TestUser${Date.now()}`,
-            display_name: `Usuario de Prueba ${Date.now()}`,
-            avatar_color: '#FF6B6B',
-            is_anonymous: true,
-            language: 'es',
-            theme: 'auto'
-          })
-        });
-        if (!res.ok) throw new Error('Failed to create user');
-      }
+          is_anonymous: true,
+          language: 'es',
+          theme: 'auto'
+        })
+      });
+      if (!res.ok) throw new Error('Failed to create user');
       await testConnection();
     } catch (err: any) {
       console.error('Error creating test user:', err);
