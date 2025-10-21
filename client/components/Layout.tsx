@@ -406,7 +406,8 @@ export default function Layout({ children }: LayoutProps) {
       {/* Mobile Navigation - Only on small screens */}
       <nav className="sm:hidden bg-white/95 backdrop-blur-xl border-b border-warm-200/60 px-2 py-2 shadow-sm">
         <div className="grid grid-cols-4 gap-1">
-          {menuItems.slice(0, 3).map((item, index) => {
+          {/* Show first 3 menu items on mobile */}
+          {menuItems.slice(0, 3).map((item) => {
             const Icon = item.icon;
             const isActiveItem = isActive(item.path);
             return (
@@ -428,6 +429,7 @@ export default function Layout({ children }: LayoutProps) {
               </Link>
             );
           })}
+          {/* More menu dropdown for authenticated users */}
           {isAuthenticated && user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
