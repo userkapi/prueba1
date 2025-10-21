@@ -58,70 +58,38 @@ const colorSchemes = {
 };
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>('auto');
+  const [theme] = useState<Theme>('light');
   const [colorScheme, setColorScheme] = useState<ColorScheme>('warm');
-  const [isDark, setIsDark] = useState(false);
+  const [isDark] = useState(false);
 
-  // Load theme preferences from localStorage
+  // Load color scheme preferences from localStorage
   useEffect(() => {
-    const savedTheme = localStorage.getItem('tioskap-theme') as Theme;
     const savedColorScheme = localStorage.getItem('tioskap-color-scheme') as ColorScheme;
-    
-    if (savedTheme) setTheme(savedTheme);
+
     if (savedColorScheme) setColorScheme(savedColorScheme);
   }, []);
 
-  // Update dark mode based on theme preference and system preference
-  useEffect(() => {
-    const updateDarkMode = () => {
-      if (theme === 'dark') {
-        setIsDark(true);
-      } else if (theme === 'light') {
-        setIsDark(false);
-      } else {
-        // Auto mode - use system preference
-        setIsDark(window.matchMedia('(prefers-color-scheme: dark)').matches);
-      }
-    };
-
-    updateDarkMode();
-
-    // Listen for system theme changes
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = () => {
-      if (theme === 'auto') {
-        updateDarkMode();
-      }
-    };
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [theme]);
-
-  // Apply theme and color scheme to document
+  // Apply color scheme to document (always light mode)
   useEffect(() => {
     const root = document.documentElement;
     const scheme = colorSchemes[colorScheme];
-    
-    // Remove all theme classes
-    root.classList.remove('light', 'dark');
-    
-    // Add current theme class
-    root.classList.add(isDark ? 'dark' : 'light');
-    
+
+    // Always use light mode
+    root.classList.remove('dark');
+    root.classList.add('light');
+
     // Update CSS custom properties for color scheme
     root.style.setProperty('--theme-primary', scheme.primary);
     root.style.setProperty('--theme-secondary', scheme.secondary);
     root.style.setProperty('--theme-accent', scheme.accent);
     root.style.setProperty('--theme-muted', scheme.muted);
-    
+
     // Save preferences
-    localStorage.setItem('tioskap-theme', theme);
     localStorage.setItem('tioskap-color-scheme', colorScheme);
-  }, [theme, colorScheme, isDark]);
+  }, [colorScheme]);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : prev === 'dark' ? 'auto' : 'light');
+    // Theme toggle disabled - always light mode
   };
 
   return (
