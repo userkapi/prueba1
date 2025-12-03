@@ -55,8 +55,8 @@ export default function AdminPanel() {
     const existingUsers = JSON.parse(localStorage.getItem('tioskap_users') || '[]');
     setUsers(existingUsers.map((u: any) => ({
       ...u,
-      joinedAt: new Date(u.joinedAt),
-      lastLogin: new Date(u.lastLogin)
+      created_at: u.created_at ? new Date(u.created_at) : new Date(),
+      last_login_at: u.last_login_at ? new Date(u.last_login_at) : new Date()
     })));
   };
 
@@ -106,7 +106,7 @@ export default function AdminPanel() {
   const pendingCrisisAlerts = crisisAlerts.filter(alert => alert.status === 'pending');
   const totalUsers = users.length;
   const activeUsers = users.filter(u => {
-    const daysSinceLogin = Math.floor((Date.now() - u.lastLogin.getTime()) / (1000 * 60 * 60 * 24));
+    const daysSinceLogin = Math.floor((Date.now() - new Date(u.last_login_at).getTime()) / (1000 * 60 * 60 * 24));
     return daysSinceLogin <= 7;
   }).length;
 
@@ -259,7 +259,7 @@ export default function AdminPanel() {
                     <div className="flex items-center gap-4">
                       <div 
                         className="w-12 h-12 rounded-full flex items-center justify-center text-white font-semibold"
-                        style={{ backgroundColor: u.avatar }}
+                        style={{ backgroundColor: u.avatar_color }}
                       >
                         {u.display_name.charAt(0).toUpperCase()}
                       </div>
@@ -282,7 +282,7 @@ export default function AdminPanel() {
                            u.role === 'moderator' ? 'Moderador' : 'Usuario'}
                         </Badge>
                         <p className="text-xs text-muted-foreground mt-1">
-                          Último acceso: {u.lastLogin.toLocaleDateString()}
+                          Último acceso: {new Date(u.last_login_at).toLocaleDateString()}
                         </p>
                       </div>
                       
@@ -457,7 +457,7 @@ export default function AdminPanel() {
                     <span>Nuevos registros (7 días)</span>
                     <Badge className="bg-blue-100 text-blue-800">
                       {users.filter(u => {
-                        const daysSinceJoin = Math.floor((Date.now() - u.joinedAt.getTime()) / (1000 * 60 * 60 * 24));
+                        const daysSinceJoin = Math.floor((Date.now() - new Date(u.created_at).getTime()) / (1000 * 60 * 60 * 24));
                         return daysSinceJoin <= 7;
                       }).length}
                     </Badge>

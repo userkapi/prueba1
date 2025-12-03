@@ -141,7 +141,7 @@ export default function IndexEnhanced() {
       ) : (
         /* Hero Section for Non-Authenticated Users */
         <section className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-therapeutic-100/30 to-comfort-100/20 animate-shimmer" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-therapeutic-100/30 to-comfort-100/20 dark:from-primary/10 dark:via-neutral-800/30 dark:to-neutral-700/20 animate-shimmer" />
           <div className="relative container mx-auto px-4 py-20">
             <div className="text-center max-w-4xl mx-auto animate-fade-in">
               <Badge className="mb-6 bg-primary/10 text-primary border-primary/20 hover-lift">
@@ -152,9 +152,6 @@ export default function IndexEnhanced() {
               <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
                 <span className="animate-typewriter inline-block">
                   {t('home.hero.title')} {typedText}
-                </span>
-                <span className="text-primary block mt-2 animate-slide-up">
-                  {typedText.length >= fullText.length && "✨"}
                 </span>
               </h1>
 
@@ -176,13 +173,7 @@ export default function IndexEnhanced() {
                     {t('button.view_stories')}
                   </Button>
                 </Link>
-                <Link to="/chatbot">
-                  <Button variant="ghost" size="lg" className="text-muted-foreground hover:text-primary hover-lift">
-                    <Bot className="h-5 w-5 mr-2" />
-                    {t('button.try_ai')}
-                    <Zap className="h-4 w-4 ml-2" />
-                  </Button>
-                </Link>
+                {/* Tercer CTA removido para enfoque visual */}
               </div>
             </div>
           </div>

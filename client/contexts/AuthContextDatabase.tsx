@@ -13,21 +13,22 @@ export interface User {
   is_anonymous: boolean;
   subscription_type: 'free' | 'premium' | 'professional';
   subscription_expires_at?: Date;
-  
+
   // Stats
   stories_count: number;
   reactions_given: number;
   reactions_received: number;
   login_streak: number;
   karma_points: number;
-  
+
   // Preferences
   language: 'es' | 'en';
   theme: 'light' | 'dark' | 'auto';
   notifications_email: boolean;
   notifications_push: boolean;
   crisis_alerts_enabled: boolean;
-  
+  preferences?: { onboardingCompleted?: boolean; [key: string]: any };
+
   // Timestamps
   created_at: Date;
   updated_at: Date;

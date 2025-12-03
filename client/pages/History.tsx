@@ -56,7 +56,7 @@ export default function History() {
       year: "2020",
       month: "Marzo",
       title: "Nacimiento de TIOSKAP",
-      description: "Durante la pandemia, cuando el aislamiento agravó los problemas de salud mental, la Dra. Ana María Rodríguez fundó TIOSKAP. La idea: un espacio seguro y anónimo donde las personas pudieran compartir sus luchas sin miedo al juicio.",
+      description: "Durante la pandemia, cuando el aislamiento agravó los problemas de salud mental, Allan RR fundó TIOSKAP. La idea: un espacio seguro y anónimo donde las personas pudieran compartir sus luchas sin miedo al juicio.",
       impact: "Primera plataforma de apoyo psicológico anónimo en línea",
       type: "milestone",
       icon: Crown,

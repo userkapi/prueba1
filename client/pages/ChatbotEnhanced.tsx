@@ -47,12 +47,23 @@ interface MoodEntry {
 
 export default function ChatbotEnhanced() {
   const { user } = useAuth();
+
+  type Tone = 'empatico' | 'directo' | 'motivacional';
+  interface Preferences { nickname: string; tone: Tone; topics: string[] }
+  const loadPrefs = (): Preferences => {
+    try { return JSON.parse(localStorage.getItem('kapi-preferences') || '') as Preferences } catch { return { nickname: '', tone: 'empatico', topics: [] }; }
+  };
+  const [prefs, setPrefs] = useState<Preferences>(loadPrefs());
+  useEffect(() => { localStorage.setItem('kapi-preferences', JSON.stringify(prefs)); }, [prefs]);
+
+  const displayName = prefs.nickname || user?.display_name || 'amigo/a';
+
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      content: `¡Hola ${user?.display_name ? user.display_name : 'amigo/a'}! 🌟 Soy Kapí, tu compañero de bienestar mental. Estoy aquí para escucharte, apoyarte y acompañarte en cualquier momento del día o la noche.
+      content: `¡Hola ${displayName}! 🌟 Soy KAPI, tu compañero de bienestar mental. Estoy aquí para escucharte, apoyarte y acompañarte en cualquier momento del día o la noche.
 
-Me alegra mucho que hayas decidido conversar conmigo. Para comenzar, me gustaría conocerte mejor: ¿cómo te sientes en este momento en una escala del 1 al 10? Y si quieres, puedes contarme qué te trae por aquí hoy. ���`,
+Me alegra mucho que hayas decidido conversar conmigo. Para comenzar, me gustaría conocerte mejor: ¿cómo te sientes en este momento en una escala del 1 al 10? Y si quieres, puedes contarme qué te trae por aquí hoy.`,
       sender: 'bot',
       timestamp: new Date(),
       type: 'normal'
@@ -220,14 +231,24 @@ Me alegra mucho que hayas decidido conversar conmigo. Para comenzar, me gustarí
         messageType = 'resource';
       } else {
         // Enhanced empathetic responses
-        const defaultResponses = [
+        const defaultEmpatico = [
           `Gracias por confiar en mí y compartir esto. 🤗 Tu valentía al expresar lo que sientes no pasa desapercibida. ¿Te gustaría contarme un poco más sobre las emociones que están surgiendo? Estoy aquí para escucharte con toda mi atención.`,
           `Puedo sentir la importancia de lo que me estás compartiendo. 💫 Es hermoso cuando alguien puede expresar sus sentimientos auténticos. ¿Hay algo específico en tu corazón o mente que te esté inquietando en este momento?`,
-          `${user?.display_name ? user.display_name : 'Mi querido/a amigo/a'}, realmente aprecio que hayas elegido abrirte conmigo. 🌱 Tu confianza significa mucho. ¿Te llamaría la atención explorar juntos algunas estrategias personalizadas que podrían resonar contigo?`,
+          `${user?.display_name ? user.display_name : 'Mi querido/a amigo/a'}, realmente aprecio que hayas elegido abrirte conmigo. 🌱 Tu confianza significa mucho. ¿Te llamaría la atenci��n explorar juntos algunas estrategias personalizadas que podrían resonar contigo?`,
           `Lo que sientes es completamente válido y natural. 🌙 Los altibajos emocionales son parte de la experiencia humana. ¿Qué intuyes que podría traerte un poquito de alivio o bienestar en este momento? A veces la respuesta ya está dentro de nosotros.`,
           `Estoy notando la honestidad en tus palabras y me conmueve. 💙 Cada persona tiene su propio ritmo de sanación. ¿Hay algún momento del día en que te sientes más en paz contigo mismo/a? Me gustaría conocer más sobre esos espacios de calma que tienes.`
         ];
-        botResponse = defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        const defaultDirecto = [
+          `Gracias por compartirlo. Para avanzar, probemos 1) nombra la emoción 2) describe el disparador 3) elige una acción pequeña (p.ej., respirar 2 minutos). ¿Cuál eliges ahora?`,
+          `Lo esencial: estás a salvo aquí. Dime 1 cosa que te preocupa y te propongo 2 pasos concretos para hoy.`,
+        ];
+        const defaultMotivacional = [
+          `Estás haciendo un gran trabajo al expresar lo que sientes. 🌟 Cada paso cuenta. ¿Qué micro-acción te acercaría a sentirte 1% mejor ahora mismo?`,
+          `Confía en tu resiliencia: ya has superado días difíciles. 💪 Elige una acción amable contigo (agua, estiramiento, respiración) y te acompaño.`,
+        ];
+
+        const pool = prefs.tone === 'directo' ? defaultDirecto : (prefs.tone === 'motivacional' ? defaultMotivacional : defaultEmpatico);
+        botResponse = pool[Math.floor(Math.random() * pool.length)];
       }
       
       const botMessage: Message = {
@@ -456,6 +477,27 @@ Me alegra mucho que hayas decidido conversar conmigo. Para comenzar, me gustarí
 
         {/* Sidebar with Tools */}
         <div className="space-y-6">
+          {/* Preferences */}
+          <Card className="bg-white/70 backdrop-blur-sm border-warm-200/50 hover-lift">
+            <CardHeader>
+              <CardTitle className="text-lg">Preferencias de KAPI</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm">
+              <div>
+                <label className="text-muted-foreground">Apodo</label>
+                <Input value={prefs.nickname} onChange={(e) => setPrefs({ ...prefs, nickname: e.target.value })} placeholder="Cómo quieres que KAPI te llame" />
+              </div>
+              <div>
+                <label className="text-muted-foreground">Tono</label>
+                <select className="w-full border rounded px-2 py-1" value={prefs.tone} onChange={(e) => setPrefs({ ...prefs, tone: e.target.value as Tone })}>
+                  <option value="empatico">Empático</option>
+                  <option value="directo">Directo</option>
+                  <option value="motivacional">Motivacional</option>
+                </select>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Mood Tracker */}
           <Card className="bg-white/70 backdrop-blur-sm border-warm-200/50 hover-lift">
             <CardHeader>
